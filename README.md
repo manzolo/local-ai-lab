@@ -15,8 +15,8 @@ flowchart LR
     subgraph apps["🤖 Apps & agents"]
         AGENTS[ollama-agents]
         ACTIONS[ollama-actions]
+        CORE["local-ai-core<br/>(one API + web UI: search,<br/>ask with citations, documents)"]
         OLLAPDF[ollapdf]
-        CHATBOT[PDF-Chatbot-Ollama<br/>-Langchain-Docker]
         TEXTCONV[text-converter]
         MEMVID[memvid-docker]
     end
@@ -36,13 +36,12 @@ flowchart LR
     AGENTS -->|OLLAMA_HOST| OLLAMA
     ACTIONS -->|OLLAMA_HOST| OLLAMA
     OLLAPDF -->|OLLAMA_HOST| OLLAMA
-    CHATBOT -->|OLLAMA_HOST| OLLAMA
+    CORE -->|OLLAMA_HOST| OLLAMA
     TEXTCONV -->|OLLAMA_HOST| OLLAMA
     MEMVID -->|OLLAMA_HOST| OLLAMA
     STT -->|"text"| AGENTS
     AGENTS -->|"text"| TTS
     OCR -->|"markdown"| OLLAPDF
-    PDF2TEXT -->|"text"| CHATBOT
 ```
 
 ## The family
@@ -59,12 +58,14 @@ flowchart LR
 |---|---|
 | [ollama-agents](https://github.com/manzolo/ollama-agents) | Modular AI agent architecture on top of Ollama |
 | [ollama-actions](https://github.com/manzolo/ollama-actions) | LLM agent that calls real services (tool use / function calling) |
-| [ollapdf](https://github.com/manzolo/ollapdf) | RAG over PDFs with Ollama |
-| [PDF-Chatbot-Ollama-Langchain-Docker](https://github.com/manzolo/PDF-Chatbot-Ollama-Langchain-Docker) | Chat with your PDFs (LangChain + Ollama) |
+| [local-ai-core](https://github.com/manzolo/local-ai-core) | Local AI services behind **one API and one web page**: semantic search over your notes, answers with checked citations, PDFs and scans → Markdown (Docling); more services as compose profiles |
+| [ollapdf](https://github.com/manzolo/ollapdf) | A **chat** over a folder of PDFs (Streamlit + LangChain + FAISS), OCR through dots.ocr: a compact example of that stack |
 | [text-converter](https://github.com/manzolo/text-converter) | Text transformation service backed by a local LLM |
 | [memvid-docker](https://github.com/manzolo/memvid-docker) | Memvid semantic memory, dockerized |
 | [mcp-lab](https://github.com/manzolo/mcp-lab) | Learn the Model Context Protocol with local models |
 | [ollama-model-train-guide](https://github.com/manzolo/ollama-model-train-guide) | Guide to fine-tuning models for Ollama |
+
+Archived: [PDF-Chatbot-Ollama-Langchain-Docker](https://github.com/manzolo/PDF-Chatbot-Ollama-Langchain-Docker), replaced by local-ai-core.
 
 ### 🗣️ Voice
 
@@ -146,7 +147,7 @@ Some combinations that work out of the box once everything is on `local-ai-net`:
 
 - 🎙️ **Voice assistant**: `ai-voice-stt` → `ollama-agents` → `ai-voice-tts`
 - 📄 **Document Q&A**: `dots.ocr-docker` → `ollapdf` (RAG) → answers in Open WebUI
-- 📚 **PDF chat**: `pdf2text-converter` → `PDF-Chatbot-Ollama-Langchain-Docker`
+- 📚 **Ask your PDFs**: `local-ai-core` alone: documents → library → answers that cite the document they come from
 - ✍️ **Poetry reading**: `ollama-docker` (generation) → `poetry-voice` (synthesis)
 
 ---
